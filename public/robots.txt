@@ -2,6 +2,7 @@
 User-agent: *
 Allow: /
 Disallow: /painel
+Disallow: /proposta
 
 # Host
 Host: https://webmakers.dev.br
