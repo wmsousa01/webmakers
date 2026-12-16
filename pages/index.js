@@ -3,17 +3,19 @@ import Hero from "../components/Hero";
 import TrustStrip from "../components/TrustStrip";
 import Solutions from "../components/Solutions";
 import FeatureBand from "../components/FeatureBand";
+import Method from "../components/Method";
 import AllPlans from "../components/AllPlans";
+import Faq from "../components/Faq";
 import ContactSection from "../components/ContactSection";
 
 export default function Home() {
   return (
     <div>
       <Head>
-        <title>Web Makers - Soluções Web para Pequenas e Médias Empresas</title>
+        <title>Web Makers - IA para Pequenas e Médias Empresas em Mogi Guaçu</title>
         <meta
           name="description"
-          content="Web Makers oferece websites eficientes e econômicos para micro e pequenas empresas. Tenha um site profissional sem gastar além do necessário."
+          content="Coloque a IA para trabalhar no seu negócio. Um engenheiro de IA de Mogi Guaçu vai até a sua empresa e tira o trabalho repetitivo da sua equipe: atendimento no WhatsApp, Instagram, sistemas integrados. Diagnóstico grátis."
         />
         <link rel="icon" href="/assets/wm-circle.png" />
       </Head>
@@ -21,7 +23,9 @@ export default function Home() {
       <TrustStrip />
       <Solutions />
       <FeatureBand />
+      <Method />
       <AllPlans />
+      <Faq />
       <ContactSection />
     </div>
   );
