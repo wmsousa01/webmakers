@@ -152,10 +152,40 @@ export const heroStats = [
   { k: "DDD 19", v: "agência local, atendimento presencial" },
 ];
 
+// Sem url, o nome aparece sem link (a FENIXX ainda não tem domínio próprio no ar).
 export const logos = [
+  { name: "FENIXX Uniformes" },
   { name: "Contenta AI", url: "https://www.contentaai.com.br/" },
   { name: "PFC TV", url: "https://www.pfctv.com.br/" },
   { name: "Canaã Pallets", url: "https://www.canaapallets.com.br/" },
+];
+
+// Casos reais (D5 autorizada pelo dono em 2026-12-16). Só o que está
+// funcionando hoje: a nota fiscal da FENIXX fica de fora até a emissão em
+// produção estar confirmada, e nenhum número entra sem medição.
+export const cases = [
+  {
+    tag: "Organizar a operação",
+    name: "FENIXX Uniformes",
+    place: "Mogi Guaçu",
+    text: "Loja de uniformes profissionais. Estoque por tamanho e cor, caixa do balcão, etiquetas, financeiro e cadastro de clientes passaram a viver num sistema só, ligado ao catálogo do site.",
+    quote: "Vendeu no balcão, o estoque baixa e o financeiro já sabe. Ninguém digita duas vezes.",
+  },
+  {
+    tag: "Vender e aparecer",
+    name: "Contenta AI",
+    place: "produto nosso",
+    text: "Transforma um vídeo longo, como podcast, live ou aula, em cortes prontos para o Instagram, o TikTok e o YouTube, com legenda e o rosto sempre enquadrado.",
+    quote: "A IA que a Web Makers construiu e mantém no ar, em contentaai.com.br.",
+    url: "https://www.contentaai.com.br/",
+  },
+  {
+    tag: "Vender e aparecer",
+    name: "Instagram no automático",
+    place: "produto nosso, em piloto",
+    text: "Do posicionamento da marca ao post agendado: a IA monta a pauta do mês, cria as artes e escreve as legendas, e o dono aprova antes de qualquer coisa ir ao ar.",
+    quote: "Nada é publicado sem o clique do dono.",
+  },
 ];
 
 export const bullets = [
