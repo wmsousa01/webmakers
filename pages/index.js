@@ -2,6 +2,7 @@ import Head from "next/head";
 import Hero from "../components/Hero";
 import TrustStrip from "../components/TrustStrip";
 import Solutions from "../components/Solutions";
+import Cases from "../components/Cases";
 import FeatureBand from "../components/FeatureBand";
 import Method from "../components/Method";
 import AllPlans from "../components/AllPlans";
@@ -22,6 +23,7 @@ export default function Home() {
       <Hero />
       <TrustStrip />
       <Solutions />
+      <Cases />
       <FeatureBand />
       <Method />
       <AllPlans />
