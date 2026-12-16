@@ -81,7 +81,8 @@ terceiro), **`parado`** (pausado por decisão sua, com o motivo na descrição),
 
 - **Dashboard "Holding · Web Makers"** — `/jira/dashboards/10001`. Esquerda: o que decidir
   e o que está travado. Direita: uma caixa por unidade.
-- **11 filtros salvos** com prefixo `Holding ·`, todos favoritados.
+- **12 filtros salvos** com prefixo `Holding ·`, todos favoritados. O `Holding · Leads de IA` (10051)
+  mede a procura pelos serviços de IA do reposicionamento, pelas labels `servico-*` dos leads.
 - **`node scripts/ops/jira-rollup.mjs`** — rollup por linha de comando (`resumo`,
   `unidade <nome>`, `travados`, `semana`, `jql "<jql>"`, todos com `--json`). Dep-free,
   lê `JIRA_*` do `.env` da raiz. É **consulta**, não automação: não gasta as 100
