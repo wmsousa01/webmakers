@@ -10,6 +10,7 @@
 //   node scripts/growth/factory.mjs brief <id> [format]      # scaffold a blank brief
 //   node scripts/growth/factory.mjs author <id>              # LLM fills copy from concept (live)
 //   node scripts/growth/factory.mjs generate <id> [--dry-run]
+//   node scripts/growth/factory.mjs prompts <id> | --all    # prompts p/ geração manual
 //   node scripts/growth/factory.mjs validate <id> [--dry-run]
 //   node scripts/growth/factory.mjs approve <id> [--force]
 //
@@ -17,7 +18,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { REPO_ROOT, CONFIG_DIR, getEnv } from "./lib/env.mjs";
+import { REPO_ROOT, CONFIG_DIR, CREATIVES_DIR, getEnv } from "./lib/env.mjs";
 import { BRAND, BRAND_DIR, FORMATS, brandImagePreamble, brandReferenceImages } from "./lib/brand.mjs";
 import {
   listBriefs,
@@ -48,6 +49,9 @@ Stages: brief → generate → validate → approve → publish (orgânico/ads).
   node scripts/growth/factory.mjs brief <id> [static-1x1|static-4x5|carrossel-4x5]
   node scripts/growth/factory.mjs author <id>       # LLM preenche a copy (live)
   node scripts/growth/factory.mjs generate <id> [--dry-run]
+  node scripts/growth/factory.mjs prompts <id> | --all   # exporta prompts p/ geração manual + cria pastas
+  node scripts/growth/factory.mjs ingest <id> | --all    # adota imagens geradas fora do kit
+  node scripts/growth/factory.mjs calendario             # calendário editorial orgânico + o que falta gerar
   node scripts/growth/factory.mjs validate <id> [--dry-run]
   node scripts/growth/factory.mjs approve <id> [--force]
   node scripts/growth/factory.mjs meta-adsets                 # lista ad sets (precisa META_ACCESS_TOKEN)
@@ -56,6 +60,8 @@ Stages: brief → generate → validate → approve → publish (orgânico/ads).
   node scripts/growth/factory.mjs publish-ig <id> [--dry-run]   # posta no Instagram (orgânico)
   node scripts/growth/factory.mjs gads-check                    # fumaça Google Ads (OAuth + dev token + MCC)
   node scripts/growth/factory.mjs gads-report [--customer=<id>] [--days=30]
+  node scripts/growth/factory.mjs gads-carteira [--days=30]     # carteira da MCC: todas as subcontas + entrega
+  node scripts/growth/factory.mjs gads-spec [--spec=pesquisa-local]  # valida a spec de campanha (limites de caractere)
 
 --dry-run roda offline (imprime prompts/payloads, sem GOOGLE_AI_API_KEY / sem criar nada no Meta).`;
 
@@ -172,16 +178,24 @@ async function cmdGenerate(id, { dryRun, card }) {
   const outputs = only != null ? [...(b.outputs || [])] : [];
   for (const u of chosen) {
     const prompt = buildImagePrompt(b, u.card, { includeOffer: u.includeOffer });
-    const dest = outputFile(b, { card: u.index });
     if (dryRun) {
-      console.log(`\n=== ${rel(dest)} ===\n${prompt}`);
+      console.log(`\n=== ${rel(outputFile(b, { card: u.index }))} ===\n${prompt}`);
       continue;
     }
-    console.log(`→ gerando ${rel(dest)} …`);
+    console.log(`→ gerando card ${u.index ?? "único"} …`);
     const img = await generateImage(prompt, {
       referenceImages: refPaths(b),
       aspectRatio: FORMATS[b.format].aspect,
     });
+    // A extensão segue o mime real: os modelos "pro" devolvem JPEG, e gravar
+    // JPEG com nome .png quebra quem confia na extensão (validate lê o header).
+    const ext = /jpe?g/i.test(img.mimeType || "") ? "jpg" : "png";
+    const dest = outputFile(b, { card: u.index, ext });
+    // Remove a versão em outro formato para não deixar par órfão .png + .jpg.
+    for (const outro of ["png", "jpg"]) {
+      const p = outputFile(b, { card: u.index, ext: outro });
+      if (p !== dest && fs.existsSync(p)) fs.unlinkSync(p);
+    }
     fs.writeFileSync(dest, img.buffer);
     console.log(`  ✔ ${rel(dest)} (${(img.buffer.length / 1024).toFixed(0)}KB, ${img.model})`);
     const entry = { file: rel(dest), model: img.model, card: u.index };
@@ -194,6 +208,83 @@ async function cmdGenerate(id, { dryRun, card }) {
     setStatus(b, "generated", { outputs, card: only });
     console.log(`\n✔ ${id} → generated (${only != null ? "card " + only : outputs.length + " arquivo(s)"}). Rode: validate ${id}`);
   }
+}
+
+// Exporta os prompts para geração MANUAL da imagem (AI Studio, Whisk, etc.) e
+// prepara as pastas de destino. Existe porque a geração via API exige tier pago
+// no Gemini — o free tier tem cota ZERO para modelos de imagem. Com os arquivos
+// soltos nos caminhos exatos que o kit espera, validate/approve/publish seguem
+// funcionando como se a imagem tivesse sido gerada aqui.
+async function cmdPrompts(id, { all }) {
+  const briefs = all ? listBriefs().map((b) => loadBrief(b.id)) : [loadBrief(id)];
+  const packDir = path.join(CREATIVES_DIR, "_prompts");
+  fs.mkdirSync(packDir, { recursive: true });
+
+  const index = [
+    "# Prompts para geração manual",
+    "",
+    "Gere cada imagem com o prompt correspondente e salve **exatamente** no caminho",
+    "indicado em DESTINO — o nome do arquivo é o que liga a imagem de volta ao brief.",
+    "Depois: `node scripts/growth/factory.mjs validate <id>`",
+    "",
+  ];
+
+  for (const b of briefs) {
+    if (FORMATS[b.format].video) {
+      console.log(`· ${b.id}: formato de vídeo, sem prompt de imagem — pulando.`);
+      continue;
+    }
+    fs.mkdirSync(outputDir(b), { recursive: true });
+    index.push(`## ${b.id}  (${b.format})`, "");
+
+    for (const u of units(b)) {
+      const prompt = buildImagePrompt(b, u.card, { includeOffer: u.includeOffer });
+      const dest = outputFile(b, { card: u.index });
+      const nome = `${b.id}${u.index ? `_c${String(u.index).padStart(2, "0")}` : ""}.txt`;
+      fs.writeFileSync(path.join(packDir, nome), prompt, "utf8");
+      index.push(`### ${nome.replace(/\.txt$/, "")}`, "", `- PROMPT: \`_prompts/${nome}\``, `- DESTINO: \`${rel(dest)}\``, "");
+      console.log(`  ✔ _prompts/${nome}  →  ${rel(dest)}`);
+    }
+  }
+
+  fs.writeFileSync(path.join(packDir, "INDEX.md"), index.join("\n"), "utf8");
+  console.log(`\n✔ Pacote em ${rel(packDir)} — abra INDEX.md para o mapa prompt → destino.`);
+}
+
+// Adota imagens geradas fora do kit. `validate` lê brief.outputs, que só o
+// `generate` preenchia — sem isto, um PNG colocado à mão na pasta certa seria
+// ignorado pelo resto da pipeline. Varre os caminhos que o brief espera,
+// registra os que existirem e move o brief para "generated".
+async function cmdIngest(id, { all }) {
+  const briefs = all ? listBriefs().map((b) => loadBrief(b.id)) : [loadBrief(id)];
+
+  for (const b of briefs) {
+    if (FORMATS[b.format].video) continue;
+    const achados = [];
+    const faltando = [];
+
+    for (const u of units(b)) {
+      // Aceita png ou jpg: geração manual costuma sair em qualquer um dos dois.
+      const cand = ["png", "jpg", "jpeg"].map((ext) => outputFile(b, { card: u.index, ext }));
+      const achado = cand.find((p) => fs.existsSync(p) && fs.statSync(p).size > 0);
+      if (achado) achados.push({ file: rel(achado), model: "manual", card: u.index });
+      else faltando.push(rel(cand[0]));
+    }
+
+    if (!achados.length) {
+      console.log(`· ${b.id}: nenhuma imagem encontrada — nada a fazer.`);
+      faltando.forEach((f) => console.log(`    falta: ${f}`));
+      continue;
+    }
+
+    b.outputs = achados;
+    setStatus(b, "generated", { outputs: achados });
+    console.log(`✔ ${b.id}: ${achados.length} imagem(ns) registrada(s) → generated`);
+    achados.forEach((a) => console.log(`    · ${a.file}`));
+    // Carrossel incompleto publica torto — avisar alto, não falhar em silêncio.
+    faltando.forEach((f) => console.log(`    ⚠ AINDA FALTA: ${f}`));
+  }
+  console.log(`\nPróximo: node scripts/growth/factory.mjs validate <id>`);
 }
 
 /** Video reel: per scene Veo (b-roll) + ElevenLabs VO, then ffmpeg assembly. */
@@ -346,6 +437,81 @@ async function cmdGadsReport(opts) {
   }
 }
 
+// Valida a spec de campanha de Pesquisa contra os limites do Google Ads antes
+// de a estrutura ser montada no painel — estourar caractere só apareceria lá,
+// um item por vez.
+async function cmdGadsSpec(opts) {
+  const { loadSpec, validateSpec } = await import("./lib/gadsspec.mjs");
+  const { spec, file } = loadSpec(opts.spec || "pesquisa-local");
+  const { erros, avisos, contagens } = validateSpec(spec);
+
+  console.log(`Spec: ${file}`);
+  console.log(`Campanha: ${spec.campanha?.nome || "?"}\n`);
+
+  console.log("INVENTÁRIO");
+  for (const [k, v] of Object.entries(contagens)) {
+    console.log(`  ${k.replace(/_/g, " ").padEnd(18)} ${v}`);
+  }
+
+  if (avisos.length) {
+    console.log("\nAVISOS");
+    avisos.forEach((a) => console.log(`  ~ ${a}`));
+  }
+
+  if (erros.length) {
+    console.log("\nERROS (bloqueiam a criação no painel)");
+    erros.forEach((e) => console.log(`  ✗ ${e}`));
+    process.exitCode = 1;
+    return;
+  }
+  console.log("\n✓ Nenhum limite de caractere estourado. Spec pronta para montar no painel.");
+}
+
+// Lê o calendário editorial e cruza com o estado real dos briefs — mostra o
+// que já dá pra postar hoje (asset aprovado) e o que trava (a gerar, ou
+// dependente de material do cliente). Sem rede.
+async function cmdCalendario() {
+  const p = path.join(CONFIG_DIR, "calendario-organico.json");
+  if (!fs.existsSync(p)) throw new Error(`Calendário não encontrado: ${rel(p)}`);
+  const cal = JSON.parse(fs.readFileSync(p, "utf8"));
+
+  // Status real dos briefs aprovados, para não confiar só no rótulo do JSON.
+  const statusDe = {};
+  for (const b of listBriefs()) statusDe[b.id] = b.status;
+
+  const marca = { aprovado: "✅", "a-gerar": "🎨", "depende-de-cliente": "🔒" };
+  let pronto = 0,
+    gerar = 0,
+    bloqueado = 0;
+
+  console.log(`\n📅  ${cal.semanas.length} semanas · ${cal.cadencia.posts_por_semana} posts/semana · ${cal.cadencia.dias.join("/")}`);
+  console.log(`    Melhor horário: ${cal.cadencia.melhor_horario}\n`);
+
+  for (const s of cal.semanas) {
+    console.log(`━━ SEMANA ${s.semana}: ${s.tema}`);
+    for (const post of s.posts) {
+      let status = post.asset_status;
+      // Se o post aponta um brief, o estado real do brief manda.
+      if (post.asset && statusDe[post.asset]) {
+        status = statusDe[post.asset] === "approved" ? "aprovado" : "a-gerar";
+      }
+      if (status === "aprovado") pronto++;
+      else if (status === "depende-de-cliente") bloqueado++;
+      else gerar++;
+
+      const icon = marca[status] || "•";
+      console.log(`  ${icon} ${post.dia.padEnd(7)} ${post.pilar.padEnd(28)} ${post.formato}`);
+      if (post.asset) console.log(`       asset: ${post.asset} (${status})`);
+      else if (post.brief_sugerido) console.log(`       criar: ${post.brief_sugerido.slice(0, 90)}…`);
+      if (post.bloqueio) console.log(`       ⚠ ${post.bloqueio}`);
+    }
+    console.log("");
+  }
+
+  console.log(`RESUMO: ${pronto} prontos p/ postar · ${gerar} a gerar · ${bloqueado} travados (material do cliente)`);
+  console.log(`Legenda: ✅ asset aprovado   🎨 falta gerar   🔒 depende de material do cliente\n`);
+}
+
 async function cmdMetaAdSets() {
   const sets = await listAdSets();
   if (!sets.length) return console.log("(nenhum ad set na conta)");
@@ -423,8 +589,11 @@ function captionFor(b) {
 
 async function cmdPublishIg(id, { dryRun, force }) {
   const b = loadBrief(id);
-  if (!(b.destination?.organic || []).includes("ig")) {
-    throw new Error(`Brief ${id}: destination.organic não inclui "ig".`);
+  // Aceita "ig" ou "instagram": os briefs (seeds inclusive) usam "instagram",
+  // e a checagem só por "ig" recusava todos — bug latente, publish-ig nunca rodou.
+  const igTokens = ["ig", "instagram"];
+  if (!(b.destination?.organic || []).some((t) => igTokens.includes(t))) {
+    throw new Error(`Brief ${id}: destination.organic não inclui "ig"/"instagram".`);
   }
   if (b.status !== "approved" && b.status !== "published" && !force) {
     throw new Error(`Brief ${id} está "${b.status}", não "approved" (ou use --force).`);
@@ -521,6 +690,8 @@ async function main() {
     card: flagVals.card,
     customer: flagVals.customer,
     days: flagVals.days,
+    spec: flagVals.spec,
+    all: !!flagVals.all,
   };
 
   switch (cmd) {
@@ -534,12 +705,118 @@ async function main() {
     case "meta-adsets": return cmdMetaAdSets();
     case "gads-check": return cmdGadsCheck();
     case "gads-report": return cmdGadsReport(opts);
+    case "gads-carteira": return cmdGadsCarteira(opts);
+    case "gads-spec": return cmdGadsSpec(opts);
+    case "prompts": return cmdPrompts(id, opts);
+    case "ingest": return cmdIngest(id, opts);
+    case "calendario": return cmdCalendario();
     case "publish": return cmdPublish(need(id), opts);
     case "activate": return cmdActivate(need(id), opts);
     case "publish-ig": return cmdPublishIg(need(id), opts);
     default:
       console.log(USAGE);
   }
+}
+
+// Carteira da MCC: uma linha por subconta com a entrega dos últimos N dias.
+// É a consulta semanal da operação de agência — e o lugar onde o modo de falha
+// já documentado (campanha ATIVA que não entrega: lance abaixo do piso ou
+// demanda inexistente) aparece sozinho, sem precisar abrir conta por conta.
+async function cmdGadsCarteira(opts) {
+  const { listManagedAccounts, campaignPerformance, normalizeId } = await import("./lib/gads.mjs");
+  const mcc = normalizeId(getEnv("GADS_LOGIN_CUSTOMER_ID") || cfg().google_ads?.manager_id || "");
+  if (!mcc) {
+    throw new Error("Defina GADS_LOGIN_CUSTOMER_ID no .env (ou google_ads.manager_id em distribution.config.json).");
+  }
+
+  const days = Number(opts.days || 30);
+  const todas = await listManagedAccounts(mcc);
+  if (!todas.length) {
+    console.log(`MCC ${mcc} não gerencia nenhuma subconta.`);
+    console.log("Vincular: Contas → Subcontas → + → \"Vincular conta existente\".");
+    return;
+  }
+
+  // Conta gerente aninhada não tem métrica — fica fora da tabela de entrega.
+  const gerentes = todas.filter((c) => c.manager);
+  const contas = todas.filter((c) => !c.manager);
+
+  const brl = (n) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  console.log(`Carteira da MCC ${mcc} — últimos ${days} dias · ${contas.length} conta(s) operacional(is)\n`);
+  console.log(
+    "CONTA".padEnd(26) + "ID".padEnd(12) + "ATIVAS".padStart(7) +
+    "IMPR".padStart(9) + "CLIQUES".padStart(9) + "CUSTO".padStart(13) + "CONV".padStart(7),
+  );
+
+  const avisos = [];
+  let totCusto = 0;
+  let totConv = 0;
+  let totCliques = 0;
+
+  for (const c of contas) {
+    const rotulo = String(c.name || "(sem nome)").slice(0, 25).padEnd(26) + String(c.id).padEnd(12);
+    let rows;
+    try {
+      rows = await campaignPerformance(c.id, { days, loginCustomerId: mcc });
+    } catch (e) {
+      console.log(rotulo + "<erro>".padStart(7));
+      avisos.push(`${c.name || c.id}: ${e.message.slice(0, 110)}`);
+      continue;
+    }
+
+    const ativas = rows.filter((r) => r.status === "ENABLED").length;
+    const t = rows.reduce(
+      (a, r) => ({
+        impressions: a.impressions + r.impressions,
+        clicks: a.clicks + r.clicks,
+        cost: a.cost + r.cost,
+        conversions: a.conversions + r.conversions,
+      }),
+      { impressions: 0, clicks: 0, cost: 0, conversions: 0 },
+    );
+    totCusto += t.cost;
+    totConv += t.conversions;
+    totCliques += t.clicks;
+
+    console.log(
+      rotulo +
+        String(ativas).padStart(7) +
+        String(t.impressions).padStart(9) +
+        String(t.clicks).padStart(9) +
+        brl(t.cost).padStart(13) +
+        String(t.conversions).padStart(7),
+    );
+
+    if (ativas > 0 && t.impressions === 0) {
+      avisos.push(
+        `${c.name || c.id}: ${ativas} campanha(s) ATIVA(s) e ZERO impressão em ${days} dias — ` +
+          "lance abaixo do piso de mercado ou sem demanda. Ver docs/analise-google-ads-planejador.md.",
+      );
+    } else if (t.clicks > 0 && t.conversions === 0) {
+      avisos.push(
+        `${c.name || c.id}: ${t.clicks} clique(s) e ZERO conversão — conferir se a ação de ` +
+          "conversão principal está medindo (as herdadas do Smart poluem a otimização).",
+      );
+    }
+  }
+
+  const cpa = totConv > 0 ? totCusto / totConv : null;
+  console.log(
+    "\n" + "TOTAL".padEnd(38) + "".padStart(9) +
+      String(totCliques).padStart(9) + brl(totCusto).padStart(13) + String(totConv).padStart(7),
+  );
+  console.log(`CPA da carteira: ${cpa === null ? "— (sem conversão no período)" : brl(cpa)}`);
+
+  if (gerentes.length) {
+    console.log(`\nGerentes aninhadas (sem métrica): ${gerentes.map((g) => `${g.id} ${g.name || ""}`.trim()).join(" · ")}`);
+  }
+
+  if (avisos.length) {
+    console.log("\nAVISOS");
+    for (const a of avisos) console.log(`  ! ${a}`);
+  }
+
+  console.log("\nDetalhe por campanha: node scripts/growth/factory.mjs gads-report --customer=<id>");
 }
 
 function need(id) {
