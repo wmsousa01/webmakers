@@ -1,9 +1,13 @@
 import Link from "next/link";
 import React, { useState } from "react";
 import { Sling as Hamburger } from "hamburger-react";
+import { FaWhatsapp } from "react-icons/fa";
 import { solutions } from "./data/siteData";
+import WhatsAppLink from "./WhatsAppLink";
+import { openChat } from "../lib/chatBus";
 
 const navLinks = [
+  { label: "Como trabalhamos", href: "/#como-trabalhamos" },
   { label: "Planos", href: "/#precos" },
   { label: "Contato", href: "/#contato" },
   { label: "Blog", href: "/blog" },
@@ -79,18 +83,21 @@ const Navbar = () => {
           ))}
 
           <div className="ml-auto flex items-center gap-[10px]">
-            <Link
-              href="/#contato"
+            <button
+              type="button"
+              onClick={() => openChat("navbar")}
               className="px-[14px] py-2 rounded-lg font-semibold text-[15px] text-ink-subtle hover:bg-surface-raised hover:text-ink whitespace-nowrap"
             >
-              Entrar em contato
-            </Link>
-            <Link
-              href="/#precos"
-              className="px-[18px] py-[10px] rounded-lg font-bold text-[15px] text-white bg-brand-600 hover:bg-brand-700 whitespace-nowrap transition-colors duration-200"
+              Diagnóstico de IA grátis
+            </button>
+            {/* CTA da navbar vai direto para o canal de resposta mais rápida. */}
+            <WhatsAppLink
+              context="navbar"
+              className="inline-flex items-center gap-2 px-[18px] py-[10px] rounded-lg font-bold text-[15px] text-white bg-[#25D366] hover:bg-[#1EBE5B] whitespace-nowrap transition-colors duration-200"
             >
-              Ver planos
-            </Link>
+              <FaWhatsapp size={17} />
+              Falar no WhatsApp
+            </WhatsAppLink>
           </div>
         </div>
 
@@ -132,13 +139,21 @@ const Navbar = () => {
                 </li>
               ))}
             </ul>
-            <div onClick={handleNav} className="mt-8">
-              <Link
-                href="/#precos"
-                className="btn bg-white text-brand-700 hover:bg-brand-50 w-full"
+            <div onClick={handleNav} className="mt-8 grid gap-3">
+              <WhatsAppLink
+                context="menu_mobile"
+                className="btn w-full bg-[#25D366] text-white hover:bg-[#1EBE5B]"
               >
-                Ver planos
-              </Link>
+                <FaWhatsapp size={19} />
+                Falar no WhatsApp
+              </WhatsAppLink>
+              <button
+                type="button"
+                onClick={() => openChat("menu_mobile")}
+                className="btn w-full bg-white text-brand-700 hover:bg-brand-50"
+              >
+                Diagnóstico de IA grátis
+              </button>
             </div>
           </div>
         </div>
@@ -156,11 +171,11 @@ const Navbar = () => {
                 Soluções Web Makers
               </div>
               <div className="font-display font-bold text-[22px] leading-tight text-brand-900 mb-[10px]">
-                Tudo o que sua empresa precisa para crescer online.
+                A IA trabalhando no seu negócio.
               </div>
               <p className="text-sm text-ink-soft leading-relaxed mb-4">
-                Do primeiro site à automação completa dos seus processos — em
-                um só parceiro.
+                Um engenheiro de IA vai até a sua empresa e tira o trabalho
+                repetitivo da mão da sua equipe.
               </p>
               <Link
                 href="/#solucoes"
@@ -194,6 +209,24 @@ const Navbar = () => {
                   </span>
                 </Link>
               ))}
+              {/* 4ª célula da grade 2×2: o degrau dedicado da oferta (FDE). */}
+              <Link
+                href="/#como-trabalhamos"
+                onClick={closeMenu}
+                className="flex gap-[14px] p-[14px] rounded-xl hover:bg-surface-tint"
+              >
+                <span className="flex-none w-10 h-10 rounded-[10px] inline-flex items-center justify-center bg-brand-50 text-brand-700 font-display font-extrabold text-[15px]">
+                  wm
+                </span>
+                <span>
+                  <span className="block font-display font-bold text-[15px] text-ink">
+                    Engenheiro de IA residente
+                  </span>
+                  <span className="block text-[13px] text-ink-soft leading-normal mt-[2px]">
+                    Horas fixas por mês só para a sua empresa.
+                  </span>
+                </span>
+              </Link>
             </div>
           </div>
         </div>

@@ -15,11 +15,12 @@ const FeatureBand = () => {
       <div className="relative max-w-[1200px] mx-auto px-4 md:px-8 py-16 md:py-20 grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
         <div>
           <h2 className="section-title text-white mb-5" style={{ textWrap: "balance" }}>
-            Um parceiro, do site à automação
+            Um engenheiro de IA, sem contratar um
           </h2>
           <p className="text-lg text-[#B3C1DB] mb-7">
-            Você não precisa contratar cinco fornecedores diferentes. A Web
-            Makers conecta site, sistemas e processos em uma solução só.
+            A gente não entrega um software e some. Um engenheiro da Web Makers
+            acompanha, mede e melhora o que a IA faz na sua empresa, e você
+            só decide o que importa.
           </p>
           <div className="grid gap-4">
             {bullets.map((b) => (

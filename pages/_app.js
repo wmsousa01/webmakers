@@ -5,6 +5,7 @@ import Script from 'next/script';
 import localFont from 'next/font/local';
 import { useRouter } from 'next/router';
 import ChatGPTChat from '../components/gpt/ChatGptChat'; // Importa o componente do chat
+import MobileCtaBar from '../components/MobileCtaBar';
 
 // Fontes do design, versionadas em assets/fonts. O next/font/google baixava os arquivos
 // durante o build e quebrava na Vercel quando o Google devolvia URL sem extensão.
@@ -68,6 +69,9 @@ function MyApp({ Component, pageProps }) {
 
       {/* Chat renderizado em todas as telas */}
       <ChatGPTChat />
+
+      {/* CTA sempre visível no mobile (substitui o botão flutuante nessa faixa) */}
+      <MobileCtaBar />
     </div>
   );
 }

@@ -1,17 +1,17 @@
 {
-  "_note": "Config de distribuição da Web Makers. IDs não são segredo (o TOKEN vem de META_ACCESS_TOKEN no .env). Campos com 'SET_' são placeholders — preencher no setup (ver scripts/growth/README.md).",
+  "_note": "Config de distribuição da Web Makers. IDs não são segredo (o TOKEN vem de META_ACCESS_TOKEN no .env). Meta/IG conectados em jul/2026: page 'Web Makers', IG @webmakersbr, conta act_2264540911014666 (BRL, cartão cadastrado), business WM Corp, pixel 'Web Makers Pixel'. Descobertos via Graph API a partir do token.",
   "landing_url": "https://webmakers.dev.br",
   "utm": { "source": "meta", "medium": "paid_social", "campaign": "captacao-local" },
   "meta": {
     "graph_version": "v21.0",
-    "ad_account_id": "SET_ACT_ID",
-    "business_id": "SET_BUSINESS_ID",
-    "page_id": "SET_PAGE_ID",
-    "pixel_id": "SET_PIXEL_ID",
+    "ad_account_id": "act_2264540911014666",
+    "business_id": "1635704286973645",
+    "page_id": "360455290490623",
+    "pixel_id": "1539611761512509",
     "default_cta": "LEARN_MORE"
   },
   "instagram": {
-    "ig_user_id": "SET_IG_USER_ID",
+    "ig_user_id": "17841467622636328",
     "username": "webmakersbr",
     "hashtags": "#webmakers #mogiguacu #mogimirim #sitepraempresa #pequenaempresa #automacao #marketinglocal #paginadevendas"
   },
@@ -20,6 +20,6 @@
     "conversion_send_to": "AW-18280455023/OBeQCJaP9tQcEO-25oxE",
     "customer_id": "4296394458",
     "manager_id": "7180669384",
-    "_note": "Conversão gtag já instalada no site (_document.js). Ads via Google API exigem GADS_* no .env. customer_id é a conta Web Makers; manager_id é a MCC (a conta NÃO está vinculada à MCC, então o cliente omite login-customer-id automaticamente)."
+    "_note": "Conversão gtag já instalada no site (_document.js). Ads via Google API exigem GADS_* no .env. customer_id é a conta Web Makers; manager_id é a MCC. ATUALIZADO 2026-09-04: a MCC 7180669384 passou a gerenciar 3 subcontas (8798605455, 8293939752 Canaã Pallets, 6412126974 Contenta AI) — para ELAS o login-customer-id é obrigatório e funciona. A conta Web Makers (4296394458) AINDA NÃO está vinculada: via MCC ela responde 403, e o fallback do gads.mjs reexecuta sem login-customer-id. Vincular fecha essa exceção. Carteira: node scripts/growth/factory.mjs gads-carteira"
   }
 }

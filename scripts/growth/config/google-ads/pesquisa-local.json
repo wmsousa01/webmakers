@@ -1,0 +1,168 @@
+{
+  "_note": "Estrutura da campanha de Pesquisa da Web Makers. CORREÇÃO jul/2026: dados do Planejador de Palavras-chave falsificaram a premissa de orçamento/CPC/geografia — ver docs/analise-google-ads-planejador.md. Não é preciso migrar de modo: uma campanha de Pesquisa completa valida via API AGORA (testado com validateOnly). Validar spec com: node scripts/growth/factory.mjs gads-spec",
+  "conta": {
+    "customer_id": "4296394458",
+    "modo_atual": "smart",
+    "criacao_via_api": "OK — campanha de Pesquisa valida via API sem migrar de modo (validateOnly confirmado 2x). A limitação do modo Smart era sobre EDITAR a campanha Smart antiga, não sobre CRIAR uma nova de Pesquisa.",
+    "_note": "A campanha anterior (Criação de Sites para Empresas, id 24046143972) está REMOVED. Não há nada no ar. Ela deu 35 impressões / R$ 0,20 em 30 dias com R$ 17,20/dia disponível — não estava quebrada: lance abaixo do piso de mercado + demanda local mínima."
+  },
+
+  "campanha": {
+    "nome": "WM | Pesquisa | Mogi Guaçu e região",
+    "tipo": "SEARCH",
+    "rede_pesquisa_parceiros": false,
+    "rede_display": false,
+    "_note_redes": "Display e parceiros desligados: em orçamento pequeno eles consomem a verba com tráfego de baixa intenção e mascaram o desempenho da Pesquisa.",
+
+    "orcamento_diario_brl": 12,
+    "_note_orcamento": "CORRIGIDO de R$ 30 para R$ 12/dia. O Planejador mostrou ~110 buscas/mês para as 19 palavras nas 4 cidades = ~3,7 buscas/dia no conjunto TODO. Com CTR de 10% e boa participação, o teto realista é ~11 cliques/mês ≈ R$ 55-77/mês a R$ 5-7/clique. R$ 30/dia (R$ 900/mês) era ~12x o gasto possível — o gargalo é DEMANDA, não verba. R$ 12/dia sobra folgado e ainda cobre picos.",
+
+    "estrategia_lance": "MAXIMIZAR_CLIQUES",
+    "cpc_teto_brl": 9.0,
+    "_note_lance": "Maximizar cliques COM teto de CPC (conta sem histórico de conversão). CORRIGIDO o teto de R$ 4 para R$ 9: o lance de topo de página na região começa em R$ 5-6,50 — R$ 4 fica ABAIXO do piso e o anúncio quase não alcança o topo (foi o que matou a campanha antiga). R$ 9 compete pelas poucas buscas que existem. Trocar para Maximizar conversões só após ~30 conversões ou 3-4 semanas — E antes disso corrigir as conversões principais no painel (ver conversao_principal).",
+
+    "conversao_principal": {
+      "id": "7694288790",
+      "nome": "Lead do site (chat de triagem)",
+      "acao_manual_obrigatoria": "NO PAINEL, não via API. Metas → Conversões → Resumo: deixar 'Lead do site (chat de triagem)' como única PRINCIPAL e rebaixar as 6 herdadas do Smart (Clicks to call, Local actions - Directions, Smart campaign *) para secundárias. A API RECUSA mutação nessas ações ('Mutates are not allowed' — são gerenciadas pelo sistema).",
+      "_note": "Não morde enquanto o lance for Maximizar cliques (não otimiza por conversão). Vira CRÍTICO ao trocar para Maximizar conversões — se as herdadas seguirem como principais, o Google otimiza para clique-em-telefone e rota-no-mapa em vez do lead."
+    },
+
+    "localizacoes": [
+      { "cidade": "Mogi Guaçu", "uf": "SP", "raio_km": 20 },
+      { "cidade": "Mogi Mirim", "uf": "SP" },
+      { "cidade": "Itapira", "uf": "SP" },
+      { "cidade": "Aguaí", "uf": "SP" },
+      { "cidade": "Estiva Gerbi", "uf": "SP" },
+      { "cidade": "Conchal", "uf": "SP" },
+      { "cidade": "Espírito Santo do Pinhal", "uf": "SP" }
+    ],
+    "presenca": "PRESENCA_FISICA",
+    "_note_geo": "Obrigatório usar 'Pessoas que estão ou frequentam regularmente' — NÃO 'pessoas interessadas'. O padrão do Google inclui quem só pesquisou sobre a região e é o vazamento de verba mais comum em campanha local.",
+    "decisao_pendente_expansao": {
+      "questao": "Geografia é o gargalo de volume. Manter local (4 cidades, ~110 buscas/mês) OU expandir para a RMC/Campinas?",
+      "dados_planejador": "4 cidades: 110 buscas/mês. Campinas: 300 (~3x). Estado de SP: 4.830 (~44x). Brasil: 14.060.",
+      "trade_off": "Incluir Campinas ~triplica o volume MAS dilui o argumento 'agência local do DDD 19', que a pesquisa aponta como o principal diferencial contra os concorrentes remotos. É decisão de marca, não técnica — mantida LOCAL por padrão até decisão explícita.",
+      "default_atual": "4 cidades (hiperlocal). Para expandir, adicionar Campinas/RMC a localizacoes e subir orçamento proporcionalmente."
+    },
+
+    "idiomas": ["pt"],
+    "url_final": "https://webmakers.dev.br",
+    "utm": "?utm_source=google&utm_medium=cpc&utm_campaign=pesquisa-local&utm_term={keyword}&utm_content={creative}"
+  },
+
+  "grupos": [
+    {
+      "nome": "Criação de site",
+      "tema": "Termo central de dinheiro. Maior volume e maior concorrência.",
+      "palavras_chave": [
+        { "texto": "criação de sites mogi guaçu", "correspondencia": "FRASE" },
+        { "texto": "criação de sites", "correspondencia": "FRASE" },
+        { "texto": "criar site para empresa", "correspondencia": "FRASE" },
+        { "texto": "fazer site para empresa", "correspondencia": "FRASE" },
+        { "texto": "empresa de criação de sites", "correspondencia": "FRASE" },
+        { "texto": "desenvolvimento de sites", "correspondencia": "FRASE" },
+        { "texto": "site para pequena empresa", "correspondencia": "FRASE" },
+        { "texto": "quanto custa um site para empresa", "correspondencia": "EXATA" },
+        { "texto": "agência de criação de sites", "correspondencia": "FRASE" }
+      ]
+    },
+    {
+      "nome": "Loja virtual",
+      "tema": "E-commerce. Tíquete maior, volume menor.",
+      "palavras_chave": [
+        { "texto": "criar loja virtual", "correspondencia": "FRASE" },
+        { "texto": "criação de loja virtual", "correspondencia": "FRASE" },
+        { "texto": "montar loja online", "correspondencia": "FRASE" },
+        { "texto": "criação de e-commerce", "correspondencia": "FRASE" },
+        { "texto": "loja virtual para empresa", "correspondencia": "EXATA" }
+      ]
+    },
+    {
+      "nome": "Automação e integração",
+      "tema": "Diferencial exclusivo, mas SEM demanda de busca local.",
+      "incluir_no_lancamento": false,
+      "_note_volume_zero": "O Planejador deu volume ZERO na região para 'automação de whatsapp para empresa' e 'automação de processos empresa' — abaixo do limiar de reporte. A pesquisa mostrou que ninguém OFERECE; os dados mostram que ninguém PROCURA localmente. Este é o produto de maior tíquete e NÃO se vende por Search local: vai por conteúdo, orgânico e outbound (ver calendário orgânico). Manter o grupo documentado mas NÃO subir no lançamento — só ligar se as palavras acumularem volume.",
+      "palavras_chave": [
+        { "texto": "automação de whatsapp para empresa", "correspondencia": "FRASE" },
+        { "texto": "chatbot para whatsapp", "correspondencia": "FRASE" },
+        { "texto": "integração de sistemas", "correspondencia": "FRASE" },
+        { "texto": "automação de processos empresa", "correspondencia": "FRASE" },
+        { "texto": "automatizar atendimento whatsapp", "correspondencia": "FRASE" }
+      ]
+    }
+  ],
+
+  "_note_grupos": "Três grupos, não seis. Com orçamento pequeno, espalhar em muitos grupos impede qualquer um de juntar dados suficientes para otimizar. Só correspondência de frase e exata — ampla queima verba sem histórico de conversão.",
+
+  "anuncio_responsivo": {
+    "_note": "Títulos: máx 30 caracteres. Descrições: máx 90. O Google exige no mínimo 3 títulos e 2 descrições; 15 e 4 é o ideal para dar combinações ao sistema.",
+    "titulos": [
+      "Criação de Sites em Mogi Guaçu",
+      "Site para Sua Empresa",
+      "Agência Local, DDD 19",
+      "Seu Site no Ar em 48h",
+      "Planos a Partir de R$ 149/mês",
+      "Diagnóstico Digital Grátis",
+      "Atendimento Presencial",
+      "Site + Google + WhatsApp",
+      "Fale Direto com Quem Faz",
+      "Loja Virtual que Vende",
+      "Automação de WhatsApp",
+      "Proposta em 1 Dia Útil",
+      "Sites para Pequenas Empresas",
+      "Preço Publicado no Site",
+      "Hospedagem e Suporte Inclusos"
+    ],
+    "descricoes": [
+      "Sites e automação para PMEs de Mogi Guaçu e região. Preço publicado, sem enrolação.",
+      "Agência local no DDD 19. Atendimento presencial e proposta em até 1 dia útil.",
+      "Planos com hospedagem, manutenção e suporte inclusos. Sem surpresa no fim do mês.",
+      "Diagnóstico digital grátis e sem compromisso. Fale no WhatsApp e veja o que falta."
+    ],
+    "caminho_exibicao": ["sites", "mogi-guacu"]
+  },
+
+  "recursos": {
+    "_note": "Extensões. Sitelinks e frases de destaque sobem a CTR sem custo adicional e ocupam mais área na página de resultados.",
+    "sitelinks": [
+      { "texto": "Planos e preços", "descricao1": "Compare os três planos", "descricao2": "Preço publicado, sem consulta", "url": "https://webmakers.dev.br/#precos" },
+      { "texto": "Automação de WhatsApp", "descricao1": "Atendimento no automático", "descricao2": "Integrado ao seu sistema", "url": "https://webmakers.dev.br/#solucoes" },
+      { "texto": "Diagnóstico grátis", "descricao1": "Sem compromisso", "descricao2": "Resposta no mesmo dia", "url": "https://webmakers.dev.br/#contato" },
+      { "texto": "Nossas soluções", "descricao1": "Site, loja e integração", "descricao2": "Um parceiro para tudo", "url": "https://webmakers.dev.br/#solucoes" }
+    ],
+    "frases_destaque": [
+      "Atendimento presencial",
+      "Proposta em 1 dia útil",
+      "Hospedagem inclusa",
+      "Suporte por WhatsApp",
+      "Preço publicado no site",
+      "Sem compromisso"
+    ],
+    "snippets_estruturados": {
+      "cabecalho": "Serviços",
+      "valores": ["Sites institucionais", "Lojas virtuais", "Automação de WhatsApp", "Integração de sistemas", "SEO local"]
+    },
+    "chamada": { "telefone": "+55 19 98933-1908", "_note": "Extensão de chamada — em mobile, ligação direta costuma converter melhor que clique para o site." },
+    "_note_local": "Extensão de local exige o Google Perfil de Empresa vinculado à conta. Se o perfil ainda não existe, criar antes: é o mesmo ativo que sustenta o SEO local e a prova social por avaliações."
+  },
+
+  "palavras_negativas": {
+    "_note": "Aplicar como lista negativa no nível da campanha. Corta as três famílias que mais queimam verba: quem quer de graça, quem quer aprender a fazer, e quem procura emprego.",
+    "gratis": ["grátis", "gratis", "gratuito", "gratuita", "de graça", "free"],
+    "aprender": ["curso", "cursos", "aula", "aulas", "como criar", "como fazer", "tutorial", "passo a passo", "apostila", "pdf", "faculdade", "aprender"],
+    "emprego": ["emprego", "vaga", "vagas", "estágio", "estagio", "salário", "salario", "concurso", "freelancer", "freela"],
+    "diy_e_outros": ["template", "templates", "modelo pronto", "wix", "wordpress", "download", "baixar", "hospedagem grátis", "programador"]
+  },
+
+  "checklist_antes_de_publicar": [
+    "NÃO é preciso migrar de modo — a campanha de Pesquisa cria/valida via API mesmo com a conta em Smart (validateOnly confirmado). Corrigido: o modo Smart só bloqueava editar a campanha Smart ANTIGA.",
+    "Subir só os 2 grupos com demanda (Criação de site, Loja virtual). Deixar 'Automação e integração' FORA do lançamento — volume de busca local zero.",
+    "Decidir a geografia: manter 4 cidades (hiperlocal, ~110 buscas/mês) ou incluir RMC/Campinas (~3x volume, perde o argumento DDD 19). Ver decisao_pendente_expansao.",
+    "No painel (não via API): Metas → Conversões → Resumo — deixar 'Lead do site (chat de triagem)' como única principal e rebaixar as 6 herdadas do Smart. A API recusa mutar essas ações.",
+    "Conferir a segmentação de local em 'Presença física' — o padrão do Google é mais amplo.",
+    "Criar/vincular o Google Perfil de Empresa para habilitar extensão de local.",
+    "Validar esta spec: node scripts/growth/factory.mjs gads-spec"
+  ],
+  "expectativa_realista": "Com 4 cidades: teto ~11 cliques/mês. Search local é um fio de água. O canal principal para o diferencial de maior tíquete (automação/integração) é ORGÂNICO + conteúdo + outbound — ver scripts/growth/config/calendario-organico.json."
+}

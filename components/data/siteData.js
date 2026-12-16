@@ -1,42 +1,104 @@
 import {
-  AiOutlineDesktop,
+  AiOutlineMessage,
+  AiOutlineRise,
   AiOutlineDeploymentUnit,
-  AiOutlineShoppingCart,
-  AiOutlineRobot,
 } from "react-icons/ai";
 
+// Os três pilares do reposicionamento (docs/reposicionamento-ia.md §4).
+// Cada um traz um exemplo do comércio local: o dono entende pelo exemplo,
+// não pela tecnologia.
 export const solutions = [
   {
-    icon: AiOutlineDesktop,
-    title: "Presença online de impacto",
-    short: "Sites institucionais modernos e responsivos.",
-    long: "Crie um site institucional moderno e responsivo que reflita a identidade da sua empresa e atraia novos clientes.",
+    icon: AiOutlineMessage,
+    title: "Atender",
+    short: "Atendente de IA no WhatsApp e no site.",
+    long: "Um atendente que responde na hora, até de madrugada: tira dúvida, passa preço e prazo, agenda e só chama você quando precisa de você.",
+    example:
+      "A loja fecha às 18h. O WhatsApp continua respondendo preço, prazo e horário, e agenda a visita.",
     color: "#39B6EB",
     tint: "#E4F5FC",
   },
   {
-    icon: AiOutlineDeploymentUnit,
-    title: "Conectividade eficiente",
-    short: "Integre seus sistemas web.",
-    long: "Integre seus sistemas web para aumentar a eficiência operacional, reduzir erros e melhorar a tomada de decisões.",
-    color: "#00A3BF",
-    tint: "#E3F6F9",
-  },
-  {
-    icon: AiOutlineRobot,
-    title: "Produtividade automatizada",
-    short: "Automatize processos repetitivos.",
-    long: "Implemente soluções de automação que otimizam processos repetitivos, liberando tempo para atividades estratégicas.",
+    icon: AiOutlineRise,
+    title: "Vender e aparecer",
+    short: "Instagram, vídeo, anúncios e site no automático.",
+    long: "A IA monta a pauta, cria as artes e corta os seus vídeos; você aprova e ela publica no horário certo. Com anúncios medidos e um site que converte.",
+    example:
+      "Você grava um vídeo de 20 minutos. Na semana, ele vira 5 reels com legenda, postados no horário certo.",
     color: "#6554C0",
     tint: "#EEECFB",
   },
   {
-    icon: AiOutlineShoppingCart,
-    title: "Comércio eletrônico simplificado",
-    short: "Lojas virtuais fáceis de gerenciar.",
-    long: "Crie uma loja virtual eficiente e fácil de gerenciar, conectando seu produto a clientes em todo o país.",
-    color: "#36B37E",
-    tint: "#E3F7EF",
+    icon: AiOutlineDeploymentUnit,
+    title: "Organizar a operação",
+    short: "Seus sistemas conversando, sem digitação dupla.",
+    long: "Estoque, caixa, nota fiscal, planilhas e relatórios ligados entre si. A sua equipe para de copiar dado de um lugar para outro.",
+    example:
+      "Vendeu no balcão, o estoque baixa, a nota sai e o financeiro já sabe. Ninguém digita duas vezes.",
+    color: "#00A3BF",
+    tint: "#E3F6F9",
+  },
+];
+
+// "Como a gente trabalha": o modo de trabalho do Posiciona e do Contenta
+// (FRAMEWORK.md), traduzido para o dono do negócio. Ver §6 do reposicionamento.
+export const methodSteps = [
+  {
+    t: "A gente vai até você",
+    d: "Sentamos no seu balcão, no seu escritório ou na sua cozinha e vemos como o trabalho é feito hoje.",
+  },
+  {
+    t: "Você aprova o plano antes",
+    d: "Em uma página: o que vai mudar, quanto custa e como vamos saber que deu certo. Nada é feito sem o seu ok.",
+  },
+  {
+    t: "Entregamos em etapas curtas",
+    d: "Cada etapa já resolve alguma coisa. Você não espera três meses para ver resultado.",
+  },
+  {
+    t: "Você só decide o que importa",
+    d: "Quando precisamos de você, a pergunta já vem com as opções e a nossa recomendação.",
+  },
+  {
+    t: "Você vê tudo num painel",
+    d: "O que está pronto, o que está andando e o que depende de você, sem precisar perguntar.",
+  },
+  {
+    t: "Nada vai ao ar sem a sua aprovação",
+    d: "Post, anúncio ou mensagem: a IA prepara, você aprova.",
+  },
+];
+
+export const faqs = [
+  {
+    q: "Preciso entender de IA?",
+    a: "Não. Você entende do seu negócio; a gente entende de IA. Explicamos tudo sem palavra difícil.",
+  },
+  {
+    q: "E se a IA errar?",
+    a: "Ela prepara, você aprova. Nada vai para o seu cliente sem passar por você, até você decidir que pode.",
+  },
+  {
+    q: "Os dados dos meus clientes ficam seguros?",
+    // D7: a frase "não usamos seus dados para treinar IA" só entra depois de
+    // fechar as respostas de AssemblyAI, Gemini e Modal (handoff do hub v2).
+    a: "Ficam guardados com proteção e são usados só para o seu negócio. O plano por escrito diz onde cada dado fica e quem tem acesso.",
+  },
+  {
+    q: "Vou ter que trocar meus sistemas?",
+    a: "Quase nunca. A gente faz o que você já usa conversar entre si.",
+  },
+  {
+    q: "Quanto custa?",
+    a: "O diagnóstico é grátis. Depois você recebe o plano por escrito, com o preço, antes de decidir qualquer coisa.",
+  },
+  {
+    q: "O que é o engenheiro de IA residente?",
+    a: "Um engenheiro com horas fixas por mês só para a sua empresa. Ele vai até você quando precisa, acompanha os resultados num painel e melhora o que a IA faz a cada mês. O valor sai sob proposta, depois do diagnóstico.",
+  },
+  {
+    q: "Vocês são daqui mesmo?",
+    a: "Somos de Mogi Guaçu. Dá para tomar um café e conversar.",
   },
 ];
 
@@ -62,7 +124,7 @@ export const plans = [
   },
   {
     name: "Web Mastery",
-    tag: "Integração e automação sob medida",
+    tag: "Implantação de IA sob medida",
     pricePrefix: "a partir de",
     priceMonthly: "R$ 997",
     priceSetup: "Projeto sob escopo",
@@ -74,16 +136,20 @@ export const planRows = [
   { label: "Site profissional", values: ["Até 5 páginas", "Até 10 páginas ou loja virtual", "Completo e personalizado"] },
   { label: "Google Perfil de Empresa", values: ["Configuração completa", "Configuração + SEO local", "SEO local contínuo"] },
   { label: "Hospedagem e manutenção", values: ["Inclusas", "Inclusas + relatório mensal", "Sustentação dedicada"] },
-  { label: "Automação de WhatsApp", values: ["—", "Atendimento automático", "IA integrada aos seus sistemas"] },
+  { label: "Atendente de IA no WhatsApp", values: ["—", "Atendimento automático", "IA integrada aos seus sistemas"] },
   { label: "Integração de sistemas", values: ["—", "Básica", "Integração total"] },
   { label: "Automação de processos", values: ["—", "Processos simples", "Automação avançada"] },
   { label: "Suporte técnico", values: ["E-mail e WhatsApp", "Prioritário", "Premium + consultoria contínua"] },
 ];
 
+// Só número que dá para provar. O "+18h economizadas por semana" saiu: não
+// tinha fonte. Um resultado medido de cliente entra aqui com autorização (D5).
 export const heroStats = [
-  { k: "48h", v: "para colocar seu site no ar" },
-  { k: "+18h", v: "economizadas por semana" },
-  { k: "100%", v: "responsivo em qualquer tela" },
+  { k: "1 h", v: "de diagnóstico no seu negócio" },
+  { k: "2", v: "produtos de IA nossos, em uso" },
+  // Responsividade é commodity (todo concorrente promete). Ser de Mogi Guaçu não é:
+  // metade dos "concorrentes locais" no Google é operação remota de outra região.
+  { k: "DDD 19", v: "agência local, atendimento presencial" },
 ];
 
 export const logos = [
@@ -93,16 +159,16 @@ export const logos = [
 ];
 
 export const bullets = [
-  "Site institucional que representa sua marca com profissionalismo.",
-  "Sistemas integrados, sem retrabalho nem planilhas soltas.",
-  "Processos repetitivos no automático, liberando sua equipe.",
-  "Loja virtual conectando seu produto a clientes de todo o país.",
+  "Um engenheiro que conhece o seu negócio, não um software que some depois da venda.",
+  "IA que tira o trabalho repetitivo da sua equipe, sem tirar o seu controle.",
+  "Seus sistemas, site e WhatsApp conversando entre si.",
+  "Acompanhamento com painel e melhoria todo mês.",
 ];
 
 export const bandStats = [
-  { k: "5–10+", v: "páginas por projeto conforme o plano" },
-  { k: "1 dia", v: "útil para retornar sua proposta" },
-  { k: "4 áreas", v: "site, integração, automação e e-commerce" },
+  { k: "1 h", v: "de diagnóstico grátis, no seu negócio" },
+  { k: "1 dia", v: "útil para receber o plano por escrito" },
+  { k: "3 áreas", v: "atender, vender e organizar a operação" },
   { k: "PMEs", v: "foco total em pequenas e médias empresas" },
 ];
 
@@ -112,5 +178,25 @@ export const contactPoints = [
   { t: "Atendimento humano", d: "Fale direto com quem executa." },
 ];
 
-export const WHATSAPP_URL =
-  "https://api.whatsapp.com/send?phone=5519989331908&text=Ol%C3%A1%2C%20vim%20do%20site%20e%20gostaria%20de%20falar%20com%20um%20especialista.";
+export const WHATSAPP_NUMBER = "5519989331908";
+
+const WA_DEFAULT =
+  "Olá! Vim do site da Web Makers e quero o diagnóstico de IA grátis para o meu negócio.";
+
+/**
+ * Monta o link de WhatsApp com a mensagem já preenchida.
+ * Mensagem contextual importa: o lead chega dizendo de onde veio e o que quer,
+ * o que corta uma rodada de ida e volta antes da qualificação.
+ */
+export const waHref = (message) =>
+  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+    message || WA_DEFAULT
+  )}`;
+
+export const waPlanHref = (planName) =>
+  waHref(
+    `Olá! Vim do site da Web Makers. Tenho interesse no plano ${planName} e queria entender melhor o que está incluso.`
+  );
+
+// Mantido para compatibilidade com imports antigos.
+export const WHATSAPP_URL = waHref();
