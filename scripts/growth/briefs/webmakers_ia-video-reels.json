@@ -1,0 +1,52 @@
+{
+  "id": "webmakers_ia-video-reels",
+  "slug": "webmakers_ia_video_reels",
+  "format": "carrossel-4x5",
+  "pillar": "vender-e-aparecer",
+  "concept": "Um vídeo longo do dono (aula, live, conversa) vira vários reels prontos, com legenda e no formato certo, e só vai para o Instagram depois que o dono aprova. É o que o Contenta AI e o Instagram no automático fazem. Termina no CTA.",
+  "copy": {
+    "headline": "",
+    "subhead": "",
+    "cta": ""
+  },
+  "cards": [
+    {
+      "headline": "1 vídeo vira vários reels.",
+      "body": "Sem você editar nada.",
+      "art": "Card de CAPA — SEM número gigante. Título grande e o subtítulo menor abaixo. Um celular vertical mostrando um vídeo dividido em vários quadros menores, em azul-céu. Nada além desses dois textos."
+    },
+    {
+      "headline": "Você grava 20 minutos",
+      "body": "",
+      "art": "Card de PASSO. O número gigante à esquerda é EXATAMENTE '1' (um) — renderize o dígito 1, nenhum outro. Headline ao lado, SEM subtítulo. Ícone de câmera de celular. Azul-céu e navy sobre fundo claro."
+    },
+    {
+      "headline": "A IA escolhe os melhores trechos",
+      "body": "",
+      "art": "Card de PASSO. O número gigante à esquerda é EXATAMENTE '2' (dois) — renderize o dígito 2, nenhum outro. Headline ao lado, SEM subtítulo. Ícone de tesoura sobre uma linha do tempo de vídeo. Azul-céu e navy sobre fundo claro."
+    },
+    {
+      "headline": "Você aprova e ela posta",
+      "body": "",
+      "art": "Card de PASSO. O número gigante à esquerda é EXATAMENTE '3' (três) — renderize o dígito 3, nenhum outro. Headline ao lado, SEM subtítulo. Ícone de check dentro de um celular. Azul-céu e navy sobre fundo claro."
+    },
+    {
+      "headline": "Fale com a Web Makers",
+      "body": "",
+      "art": "Card FINAL de CTA — SEM número, SEM lista de passos. Apenas o título grande centralizado e, no rodapé, o selo pequeno da oferta. Muito espaço negativo."
+    }
+  ],
+  "art_direction": "Cada card minimalista e consistente: fundo branco/claro premium com glow sutil azul-céu → teal e formas geométricas leves. NÃO usar fundo escuro. Nos cards de passo, o número gigante em gradiente ao lado da frase. Tipografia bold, muito respiro. O único texto na imagem é exatamente a copy pedida. Sem robô, sem cérebro digital, sem circuito: a IA aparece pelo que faz no negócio.",
+  "reference_images": [],
+  "destination": {
+    "organic": [
+      "instagram"
+    ],
+    "ads": []
+  },
+  "status": "draft",
+  "outputs": [],
+  "validation": null,
+  "history": [],
+  "caption": "Você grava um vídeo de 20 minutos. A IA transforma em vários reels prontos, com legenda e no formato do Instagram.\n\nVocê escolhe os que gostar, aprova, e eles são postados no horário certo. Sem editar nada.\n\nArrasta pro lado 👉 e chama a gente no WhatsApp. O link está na bio.\n\n#reels #marketingdigital #pequenaempresa #mogiguacu #inteligenciaartificial"
+}

@@ -1,0 +1,57 @@
+{
+  "id": "webmakers_ia-como-trabalhamos",
+  "slug": "webmakers_ia_como_trabalhamos",
+  "format": "carrossel-4x5",
+  "pillar": "metodo-e-residente",
+  "concept": "O método da Web Makers contado para o dono do negócio: vamos até você, você aprova o plano antes, entregamos em etapas curtas e nada vai ao ar sem o seu ok. Responde à dúvida 'isso vai bagunçar minha empresa?'. Termina no CTA.",
+  "copy": {
+    "headline": "",
+    "subhead": "",
+    "cta": ""
+  },
+  "cards": [
+    {
+      "headline": "Como a IA entra no seu negócio.",
+      "body": "Sem bagunçar o que já funciona.",
+      "art": "Card de CAPA — SEM número gigante. Título grande e o subtítulo menor abaixo. Ilustração leve de uma porta de loja aberta com um balão de conversa azul-céu. Nada além desses dois textos."
+    },
+    {
+      "headline": "A gente vai até você",
+      "body": "",
+      "art": "Card de PASSO. O número gigante à esquerda é EXATAMENTE '1' (um) — renderize o dígito 1, nenhum outro. Headline ao lado, SEM subtítulo. Ícone de pin de mapa. Azul-céu e navy sobre fundo claro."
+    },
+    {
+      "headline": "Você aprova o plano antes",
+      "body": "",
+      "art": "Card de PASSO. O número gigante à esquerda é EXATAMENTE '2' (dois) — renderize o dígito 2, nenhum outro. Headline ao lado, SEM subtítulo. Ícone de folha com check. Azul-céu e navy sobre fundo claro."
+    },
+    {
+      "headline": "Entregamos em etapas curtas",
+      "body": "",
+      "art": "Card de PASSO. O número gigante à esquerda é EXATAMENTE '3' (três) — renderize o dígito 3, nenhum outro. Headline ao lado, SEM subtítulo. Ícone de escada de três degraus. Azul-céu e navy sobre fundo claro."
+    },
+    {
+      "headline": "Nada vai ao ar sem o seu ok",
+      "body": "",
+      "art": "Card de PASSO. O número gigante à esquerda é EXATAMENTE '4' (quatro) — renderize o dígito 4, nenhum outro. Headline ao lado, SEM subtítulo. Ícone de botão com polegar para cima. Azul-céu e navy sobre fundo claro."
+    },
+    {
+      "headline": "Fale com a Web Makers",
+      "body": "",
+      "art": "Card FINAL de CTA — SEM número, SEM lista de passos. Apenas o título grande centralizado e, no rodapé, o selo pequeno da oferta. Muito espaço negativo."
+    }
+  ],
+  "art_direction": "Cada card minimalista e consistente: fundo branco/claro premium com glow sutil azul-céu → teal e formas geométricas leves. NÃO usar fundo escuro. Nos cards de passo, o número gigante em gradiente ao lado da frase. Tipografia bold, muito respiro. O único texto na imagem é exatamente a copy pedida. Sem robô, sem cérebro digital, sem circuito: a IA aparece pelo que faz no negócio.",
+  "reference_images": [],
+  "destination": {
+    "organic": [
+      "instagram"
+    ],
+    "ads": []
+  },
+  "status": "draft",
+  "outputs": [],
+  "validation": null,
+  "history": [],
+  "caption": "Medo de colocar IA e perder o controle do seu negócio? A gente trabalha assim:\n\n1. Vamos até você e vemos como o trabalho é feito hoje.\n2. Você aprova o plano por escrito antes de qualquer coisa.\n3. Entregamos em etapas curtas, e cada uma já resolve algo.\n4. Nada vai ao ar sem o seu ok.\n\nArrasta pro lado 👉 e chama no WhatsApp para o diagnóstico grátis. Link na bio.\n\n#inteligenciaartificial #pequenaempresa #mogiguacu #gestao #empreendedorismo"
+}
