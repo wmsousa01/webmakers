@@ -6,10 +6,14 @@ Durable context for any future session. Read this first.
 
 Agência de desenvolvimento web em **Mogi Guaçu-SP** que vende **sites, integrações e
 automações** para micro e pequenas empresas locais. Oferta de topo de funil:
-**"Diagnóstico digital grátis · sem compromisso"**. Site: `webmakers.dev.br`,
+**"Diagnóstico de IA grátis · sem compromisso"**. Site: `webmakers.dev.br`,
 Instagram `@webmakersbr`, WhatsApp `5519989331908`.
 
-Big idea da marca: *"Coloque seu negócio para trabalhar online."*
+Big idea da marca: *"Coloque a IA para trabalhar no seu negócio."* — **reposicionada em 2026-12-16** de agência
+de sites para **empresa de serviços de IA** no modelo FDE (engenheiro que vai até o cliente), em linguagem de
+empresário local: nunca dizer FDE, LLM, agente ou API para o cliente. Oferta em 4 degraus: diagnóstico de IA grátis →
+soluções prontas (Posiciona, Contenta, atendente no WhatsApp, site) → implantação sob medida → **engenheiro de IA
+residente** (preço só sob proposta). Tudo em [docs/reposicionamento-ia.md](docs/reposicionamento-ia.md).
 
 ## Stack do site
 

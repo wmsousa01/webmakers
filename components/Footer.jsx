@@ -34,10 +34,11 @@ const footerCols = [
   {
     h: "Soluções",
     items: [
-      { label: "Sites institucionais", href: "/#solucoes" },
-      { label: "Integrações", href: "/#solucoes" },
-      { label: "Automação", href: "/#solucoes" },
-      { label: "E-commerce", href: "/#solucoes" },
+      { label: "Atendente de IA no WhatsApp", href: "/#solucoes" },
+      { label: "Instagram e vídeo com IA", href: "/#solucoes" },
+      { label: "Sistemas integrados", href: "/#solucoes" },
+      { label: "Engenheiro de IA residente", href: "/#como-trabalhamos" },
+      { label: "Sites e lojas virtuais", href: "/#precos" },
     ],
   },
   {
@@ -80,8 +81,8 @@ function Footer() {
             </a>
           </Link>
           <p className="text-[15px] leading-relaxed text-[#8CA0BF] mb-5 max-w-[26em]">
-            Soluções web eficientes e econômicas para micro e pequenas
-            empresas.
+            Empresa de IA de Mogi Guaçu. Coloque a IA para trabalhar no seu
+            negócio.
           </p>
           <div className="flex gap-[10px]">
             {socialLinks.map(({ href, label, icon: Icon }) => (

@@ -7,6 +7,7 @@ import WhatsAppLink from "./WhatsAppLink";
 import { openChat } from "../lib/chatBus";
 
 const navLinks = [
+  { label: "Como trabalhamos", href: "/#como-trabalhamos" },
   { label: "Planos", href: "/#precos" },
   { label: "Contato", href: "/#contato" },
   { label: "Blog", href: "/blog" },
@@ -87,7 +88,7 @@ const Navbar = () => {
               onClick={() => openChat("navbar")}
               className="px-[14px] py-2 rounded-lg font-semibold text-[15px] text-ink-subtle hover:bg-surface-raised hover:text-ink whitespace-nowrap"
             >
-              Diagnóstico grátis
+              Diagnóstico de IA grátis
             </button>
             {/* CTA da navbar vai direto para o canal de resposta mais rápida. */}
             <WhatsAppLink
@@ -151,7 +152,7 @@ const Navbar = () => {
                 onClick={() => openChat("menu_mobile")}
                 className="btn w-full bg-white text-brand-700 hover:bg-brand-50"
               >
-                Diagnóstico grátis
+                Diagnóstico de IA grátis
               </button>
             </div>
           </div>
@@ -170,11 +171,11 @@ const Navbar = () => {
                 Soluções Web Makers
               </div>
               <div className="font-display font-bold text-[22px] leading-tight text-brand-900 mb-[10px]">
-                Tudo o que sua empresa precisa para crescer online.
+                A IA trabalhando no seu negócio.
               </div>
               <p className="text-sm text-ink-soft leading-relaxed mb-4">
-                Do primeiro site à automação completa dos seus processos — em
-                um só parceiro.
+                Um engenheiro de IA vai até a sua empresa e tira o trabalho
+                repetitivo da mão da sua equipe.
               </p>
               <Link
                 href="/#solucoes"
@@ -208,6 +209,24 @@ const Navbar = () => {
                   </span>
                 </Link>
               ))}
+              {/* 4ª célula da grade 2×2: o degrau dedicado da oferta (FDE). */}
+              <Link
+                href="/#como-trabalhamos"
+                onClick={closeMenu}
+                className="flex gap-[14px] p-[14px] rounded-xl hover:bg-surface-tint"
+              >
+                <span className="flex-none w-10 h-10 rounded-[10px] inline-flex items-center justify-center bg-brand-50 text-brand-700 font-display font-extrabold text-[15px]">
+                  wm
+                </span>
+                <span>
+                  <span className="block font-display font-bold text-[15px] text-ink">
+                    Engenheiro de IA residente
+                  </span>
+                  <span className="block text-[13px] text-ink-soft leading-normal mt-[2px]">
+                    Horas fixas por mês só para a sua empresa.
+                  </span>
+                </span>
+              </Link>
             </div>
           </div>
         </div>

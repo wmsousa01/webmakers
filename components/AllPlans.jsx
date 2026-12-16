@@ -23,11 +23,11 @@ const AllPlans = () => {
       <div className="max-w-[720px] mx-auto text-center">
         <div className="eyebrow mb-[14px]">Planos</div>
         <h2 className="section-title mb-4" style={{ textWrap: "balance" }}>
-          Escolha o plano que se adapta ao seu negócio
+          Planos com preço aberto
         </h2>
         <p className="text-lg md:text-[19px] text-ink-subtle">
-          Compare os planos lado a lado. Sem letras miúdas — só o que faz
-          sentido para o seu momento.
+          Site, atendimento de IA no WhatsApp e sistemas integrados, com
+          mensalidade fixa. Sem letras miúdas.
         </p>
       </div>
 

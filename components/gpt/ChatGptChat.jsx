@@ -1,6 +1,5 @@
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import axios from "axios";
-import "tailwindcss/tailwind.css";
 import { FaComments, FaWhatsapp, FaArrowLeft, FaPaperPlane } from "react-icons/fa";
 
 import { trackLead, trackWhatsAppClick } from "../../lib/track";
@@ -39,11 +38,14 @@ const STEPS = [
     key: "service",
     type: "choice",
     prompt: () => "O que você procura hoje?",
+    // Viram labels servico-* no LEAD (pages/api/send-to-jira.js faz o slug).
+    // Espelham a oferta do reposicionamento (docs/reposicionamento-ia.md §5).
     options: [
-      "Site institucional",
-      "Loja virtual",
-      "Integração",
-      "Automação",
+      "Atendente no WhatsApp",
+      "Instagram no automático",
+      "Automatizar um processo",
+      "Engenheiro de IA dedicado",
+      "Site ou loja virtual",
       "Ainda não sei",
     ],
   },

@@ -23,16 +23,17 @@ const Hero = () => {
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-[6px] rounded-full bg-brand-50 text-brand-700 font-bold text-[13px] mb-[22px]">
             <span className="w-[7px] h-[7px] rounded-full bg-brand-600" />
-            Agência de Mogi Guaçu · para pequenas e médias empresas
+            Empresa de IA de Mogi Guaçu · para pequenas e médias empresas
           </div>
 
           <h1 className="mb-5" style={{ textWrap: "balance" }}>
-            Coloque seu negócio para trabalhar online
+            Coloque a IA para trabalhar no seu negócio
           </h1>
 
           <p className="text-lg md:text-xl text-ink-subtle mb-8 max-w-[30em]">
-            Sites, integrações e automações que reduzem trabalho manual e
-            trazem clientes — sem gastar além do necessário.
+            Um engenheiro de IA vai até a sua empresa, entende como você
+            trabalha e tira o trabalho repetitivo da mão da sua equipe. Sem
+            você precisar contratar ninguém.
           </p>
 
           {/* CTA primário é a oferta de topo de funil (diagnóstico), não um
@@ -44,7 +45,7 @@ const Hero = () => {
               onClick={() => openChat("hero")}
               className="btn-primary"
             >
-              Quero meu diagnóstico grátis
+              Quero meu diagnóstico de IA grátis
             </button>
             <WhatsAppLink
               context="hero"
@@ -95,16 +96,17 @@ const Hero = () => {
             <div className="h-[34px] w-[130px] rounded-lg bg-brand-600" />
           </div>
 
-          {/* Card de automação flutuante */}
+          {/* Card de aprovação flutuante: ilustra a regra "nada vai ao ar sem o
+              seu ok", em vez de um número que não temos como provar. */}
           <div
             className="absolute bottom-[34px] right-[30px] w-[210px] bg-white rounded-[14px] p-4 shadow-float animate-wmfloat"
             style={{ animationDelay: "1.2s" }}
           >
             <div className="text-xs text-ink-faint font-semibold">
-              Automação ativa
+              Esperando o seu ok
             </div>
             <div className="font-display font-extrabold text-[26px] text-brand-900 mt-1 mb-[10px]">
-              +18h / semana
+              3 posts prontos
             </div>
             <div className="flex gap-1 items-end h-10">
               <span className="flex-1 h-[40%] bg-brand-200 rounded-[3px]" />
