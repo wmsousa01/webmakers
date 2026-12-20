@@ -44,6 +44,7 @@ const footerCols = [
   {
     h: "Empresa",
     items: [
+      { label: "Teste: nível de IA da sua empresa", href: "/nivel-de-ia" },
       { label: "Planos", href: "/#precos" },
       { label: "Contato", href: "/#contato" },
       { label: "Blog", href: "/blog" },

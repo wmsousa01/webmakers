@@ -7,6 +7,7 @@ import WhatsAppLink from "./WhatsAppLink";
 import { openChat } from "../lib/chatBus";
 
 const navLinks = [
+  { label: "Teste de IA", href: "/nivel-de-ia" },
   { label: "Como trabalhamos", href: "/#como-trabalhamos" },
   { label: "Planos", href: "/#precos" },
   { label: "Contato", href: "/#contato" },
@@ -76,7 +77,7 @@ const Navbar = () => {
             <Link
               key={link.href}
               href={link.href}
-              className="px-3 py-2 rounded-lg font-semibold text-[15px] text-ink-subtle hover:bg-surface-raised hover:text-ink"
+              className="px-3 py-2 rounded-lg font-semibold text-[15px] text-ink-subtle hover:bg-surface-raised hover:text-ink whitespace-nowrap"
             >
               {link.label}
             </Link>
