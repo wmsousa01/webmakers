@@ -46,6 +46,11 @@ const buildLabels = ({ service, urgency, budget, segment, source }) =>
     segment && `segmento-${slug(segment)}`,
   ].filter(Boolean);
 
+const ORIGIN_LABEL = {
+  formulario: "Formulário de proposta",
+  quiz: "Teste de nível de IA",
+};
+
 // Parágrafo ADF. Mantém rótulos que o parser do /painel entende (Nome/Email/Telefone).
 const para = (label, value) => ({
   type: "paragraph",
@@ -104,8 +109,13 @@ export default async function handler(req, res) {
         para("Urgência", urgency),
         para("Orçamento", budget),
         para("Segmento", segment),
-        para("Origem", source === "formulario" ? "Formulário de proposta" : "Chat de triagem"),
-        para("Detalhe", description),
+        para("Origem", ORIGIN_LABEL[source] || "Chat de triagem"),
+        // Detalhe com várias linhas (ex.: respostas do teste de IA) vira um parágrafo
+        // por linha — quebra de linha dentro de um nó de texto ADF não renderiza.
+        ...String(description || "—")
+          .split("\n")
+          .filter((l) => l.trim())
+          .map((l, i) => (i === 0 ? para("Detalhe", l) : { type: "paragraph", content: [{ type: "text", text: l }] })),
       ],
     },
     issuetype: { name: process.env.JIRA_LEAD_ISSUETYPE || "Tarefa" },

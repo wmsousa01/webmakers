@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 import { FaWhatsapp } from "react-icons/fa";
 import { heroStats } from "./data/siteData";
 import WhatsAppLink from "./WhatsAppLink";
@@ -59,6 +60,12 @@ const Hero = () => {
           <p className="text-sm text-ink-faint mt-3">
             Resposta no mesmo dia · sem compromisso · sem custo
           </p>
+          <Link
+            href="/nivel-de-ia"
+            className="inline-block mt-2 text-[15px] font-semibold text-brand-700 hover:text-brand-900 underline underline-offset-4"
+          >
+            Ou descubra em 2 minutos: qual o nível de IA da sua empresa? →
+          </Link>
 
           <div className="flex gap-7 mt-10 flex-wrap">
             {heroStats.map((st) => (
